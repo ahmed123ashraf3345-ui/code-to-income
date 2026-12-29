@@ -3,773 +3,912 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مكتبة الكود | دليلك من الصفر لأول دخل</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <title>مكتبة الكود | كود لدخل — الدليل المعماري العملي</title>
+  <meta name="description" content="باقة كتابي كود لدخل (30 صفحة) ودليل التنفيذ العملي — من أول سطر كود لأول دخل حقيقي. تصميم معماري فاخر ومحتوى عملي كامل." />
+  <meta property="og:title" content="مكتبة الكود | كود لدخل (2026)" />
+  <meta property="og:description" content="من أول سطر كود لأول دخل حقيقي — كتاب الشرح (30 صفحة) + دليل التنفيذ العملي." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
   <style>
     :root {
       --bg: #0C0C0B;
-      --card: #151513;
-      --border: #262522;
-      --text: #F4F1EA;
-      --muted: #A19D94;
-      --accent: #A68A64;
-      --accent-hover: #C0A278;
+      --ink: #F4F1EA;
+      --muted: #8C8980;
+      --line: #242320;
+      --bronze: #A68A64;
     }
-    body {
-      font-family: 'Cairo', sans-serif;
+    * { border-radius: 0px !important; box-sizing: border-box; }
+    html, body {
       background-color: var(--bg);
-      color: var(--text);
+      color: var(--ink);
+      font-family: 'Cairo', sans-serif;
       overflow-x: hidden;
+      scroll-behavior: auto;
     }
-    .gold-gradient {
-      background: linear-gradient(135deg, #D4B996 0%, #A68A64 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hairline { border-color: var(--line); }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      min-height: 48px;
+      transition: background 0.25s ease, color 0.25s ease;
     }
-    .glass-card {
-      background: var(--card);
-      border: 1px solid var(--border);
+    .btn-primary:hover {
+      background: var(--bronze);
+      border-color: var(--bronze);
+      color: #0C0C0B;
     }
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      min-height: 48px;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--bronze);
+      color: var(--bronze);
+    }
+    /* Opposing Marquees */
+    .marquee-wrap { overflow: hidden; white-space: nowrap; }
+    .marquee-track { display: inline-flex; gap: 3rem; will-change: transform; }
+    /* Reveal clip-path */
+    .reveal-img { clip-path: inset(0 0 100% 0); will-change: clip-path, transform; }
+    /* Numbered list floating preview */
+    #hover-preview {
+      position: fixed;
+      width: 220px;
+      height: 280px;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.92);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      border: 1px solid var(--bronze);
+      background: #141412;
+      overflow: hidden;
+    }
+    /* Editorial Book Cover Mockup */
+    .book-cover {
+      background: #121210;
+      border: 1px solid var(--line);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem;
+      aspect-ratio: 3 / 4;
+    }
+    .book-cover::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; right: 14px;
+      width: 1px;
+      background: var(--line);
+    }
+    .book-cover.light {
+      background: #F4F1EA;
+      color: #0C0C0B;
+      border-color: #D7D2C6;
+    }
+    .book-cover.light::before { background: #D7D2C6; }
+    input, select, textarea {
+      background: #0C0C0B;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      min-height: 46px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--bronze); }
+    .ltr { direction: ltr; unicode-bidi: embed; }
   </style>
 </head>
-<body class="antialiased selection:bg-[#A68A64] selection:text-black">
+<body class="antialiased selection:bg-[#A68A64] selection:text-[#0C0C0B]">
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-[#0C0C0B]/90 backdrop-blur-md border-b border-[#262522]">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="#" onclick="switchView('home')" class="flex items-center gap-2">
-        <div class="w-9 h-9 bg-[#A68A64] text-black font-black flex items-center justify-center text-lg">ك</div>
+  <!-- Floating Hover Preview (Desktop) -->
+  <div id="hover-preview" class="hidden lg:flex flex-col justify-between p-5">
+    <div id="hp-num" class="text-[11px] tracking-[0.25em] text-[#A68A64] font-bold">01</div>
+    <div>
+      <div id="hp-title" class="text-xl font-black leading-snug text-[#F4F1EA]"></div>
+      <div id="hp-sub" class="text-xs text-[#8C8980] mt-2"></div>
+    </div>
+    <div class="border-t border-[#242320] pt-3 text-[10px] tracking-[0.2em] text-[#8C8980]">CODE TO INCOME — 2026</div>
+  </div>
+
+  <!-- Welcome 10% Discount Modal -->
+  <div id="welcome-modal" class="fixed inset-0 z-50 hidden bg-[#0C0C0B]/95 flex items-center justify-center p-4">
+    <div class="w-full max-w-md border border-[#A68A64] bg-[#0C0C0B] p-8 relative">
+      <button onclick="closeWelcomeModal()" aria-label="إغلاق" class="absolute top-4 left-4 text-[#8C8980] hover:text-[#F4F1EA] text-lg px-2 py-1">✕</button>
+      <div class="text-[11px] tracking-[0.25em] text-[#A68A64] font-bold mb-3">إصدار 2026 — هدية الترحيب</div>
+      <h2 class="text-3xl font-black leading-tight mb-3">خصم 10% فوري على أول طلب.</h2>
+      <p class="text-sm text-[#8C8980] leading-relaxed mb-6">
+        اكتب بريدك الإلكتروني (Gmail) وسنرسل لك كود الخصم فوراً لاستخدامه في صفحة الدفع.
+      </p>
+      <form id="welcome-form" class="space-y-4">
         <div>
-          <span id="site-brand-name" class="font-black text-lg tracking-wide block leading-none">مكتبة الكود</span>
-          <span class="text-[11px] text-[#A19D94]">بواسطة Ahmed Ashraf Ramadan</span>
+          <label for="welcome-email" class="block text-xs text-[#8C8980] mb-1">البريد الإلكتروني</label>
+          <input id="welcome-email" type="email" required placeholder="name@gmail.com" class="w-full px-4 py-3 text-sm ltr text-left" />
         </div>
+        <button type="submit" id="welcome-submit" class="w-full btn-primary font-black text-sm">
+          أرسل لي كود الخصم 10%
+        </button>
+      </form>
+      <div id="welcome-msg" class="text-xs mt-4 min-h-[18px]"></div>
+      <button onclick="closeWelcomeModal()" class="w-full text-center text-xs text-[#8C8980] hover:text-[#F4F1EA] mt-3 underline">تخطّي والدخول للموقع</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-[#0C0C0B] border-b hairline">
+    <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#" onclick="switchView('home')" class="flex items-center gap-3">
+        <span class="w-7 h-7 bg-[#F4F1EA] text-[#0C0C0B] font-black flex items-center justify-center text-sm">ك</span>
+        <span class="font-black tracking-wide text-base">مكتبة الكود</span>
       </a>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-6 text-sm text-[#A19D94]">
-        <button onclick="switchView('home'); scrollToId('hook-preview')" class="hover:text-white transition">معاينة 3 صفحات</button>
-        <button onclick="switchView('home'); scrollToId('order-section')" class="hover:text-white transition">طرق الدفع والطلب</button>
-        <button onclick="switchView('home'); scrollToId('reviews-section')" class="hover:text-white transition">آراء القرّاء</button>
-        <button onclick="switchView('reader')" class="text-[#D4B996] hover:text-white transition font-bold">دخول القارئ / التحقق</button>
-        <button onclick="switchView('admin')" class="px-3 py-1.5 border border-[#262522] hover:border-[#A68A64] text-xs transition">لوحة التحكم</button>
+      <nav class="hidden md:flex items-center gap-8 text-xs tracking-wide text-[#8C8980]">
+        <button onclick="switchView('home'); scrollToId('editions')" class="hover:text-[#F4F1EA] transition">الإصدارات</button>
+        <button onclick="switchView('home'); scrollToId('index-list')" class="hover:text-[#F4F1EA] transition">الفهرس</button>
+        <button onclick="switchView('home'); scrollToId('checkout')" class="hover:text-[#F4F1EA] transition">الشراء</button>
+        <button onclick="switchView('home'); scrollToId('reviews')" class="hover:text-[#F4F1EA] transition">الآراء</button>
+        <button onclick="switchView('book')" class="text-[#A68A64] font-bold hover:text-[#F4F1EA] transition border border-[#A68A64] px-4 py-1.5">الكتاب</button>
+        <button onclick="switchView('auth')" id="nav-auth-btn" class="hover:text-[#F4F1EA] transition">تسجيل الدخول</button>
+        <button onclick="switchView('admin')" class="text-[#5C5A54] hover:text-[#A68A64] transition">الإدارة</button>
       </nav>
 
-      <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden p-2 border border-[#262522] text-sm">القائمة ☰</button>
+      <button id="mobile-toggle" aria-label="القائمة" class="md:hidden border hairline px-3 py-2 text-xs">القائمة</button>
     </div>
-
-    <!-- Mobile Nav Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden bg-[#151513] border-b border-[#262522] px-4 py-4 space-y-3 text-sm">
-      <button onclick="switchView('home'); scrollToId('hook-preview'); toggleMobileMenu()" class="block w-full text-right py-2 border-b border-[#262522]">معاينة 3 صفحات</button>
-      <button onclick="switchView('home'); scrollToId('order-section'); toggleMobileMenu()" class="block w-full text-right py-2 border-b border-[#262522]">طرق الدفع والطلب</button>
-      <button onclick="switchView('home'); scrollToId('reviews-section'); toggleMobileMenu()" class="block w-full text-right py-2 border-b border-[#262522]">آراء القرّاء</button>
-      <button onclick="switchView('reader'); toggleMobileMenu()" class="block w-full text-right py-2 text-[#D4B996] font-bold border-b border-[#262522]">دخول القارئ / حالة التفعيل</button>
-      <button onclick="switchView('admin'); toggleMobileMenu()" class="block w-full text-right py-2 text-[#A19D94]">لوحة تحكم الأدمن</button>
+    <div id="mobile-drawer" class="hidden md:hidden border-t hairline bg-[#0C0C0B] px-5 py-4 space-y-3 text-sm">
+      <button onclick="switchView('home'); scrollToId('editions'); toggleDrawer()" class="block w-full text-right py-2 border-b hairline">الإصدارات</button>
+      <button onclick="switchView('home'); scrollToId('index-list'); toggleDrawer()" class="block w-full text-right py-2 border-b hairline">الفهرس</button>
+      <button onclick="switchView('home'); scrollToId('checkout'); toggleDrawer()" class="block w-full text-right py-2 border-b hairline">الشراء</button>
+      <button onclick="switchView('book'); toggleDrawer()" class="block w-full text-right py-2 border-b hairline text-[#A68A64] font-bold">الكتاب</button>
+      <button onclick="switchView('auth'); toggleDrawer()" class="block w-full text-right py-2 border-b hairline">حسابي / تسجيل الدخول</button>
+      <button onclick="switchView('admin'); toggleDrawer()" class="block w-full text-right py-2 text-[#8C8980]">لوحة الإدارة</button>
     </div>
   </header>
 
-  <!-- ==================== VIEW 1: HOME / STOREFRONT ==================== -->
+  <!-- ==================== VIEW: HOME ==================== -->
   <main id="view-home">
 
-    <!-- Hero Section -->
-    <section class="max-w-6xl mx-auto px-4 pt-12 pb-16 md:pt-20 md:pb-24">
-      <div class="grid md:grid-cols-12 gap-10 items-center">
-        <div class="md:col-span-7 space-y-6">
-          <div class="inline-block px-3 py-1 border border-[#A68A64]/40 bg-[#A68A64]/10 text-[#D4B996] text-xs font-bold">
-            إصدار 2026 المحدّث • كتاب الشرح (30 صفحة) + كتاب التنفيذ العملي
+    <!-- Editorial Hero -->
+    <section class="max-w-7xl mx-auto px-5 pt-14 pb-20 lg:pt-24 lg:pb-28 border-b hairline">
+      <div class="grid lg:grid-cols-12 gap-12 items-end">
+        <div class="lg:col-span-7 space-y-8">
+          <div class="flex items-center gap-4 text-[11px] tracking-[0.25em] text-[#A68A64] font-bold">
+            <span>EDITION 2026</span>
+            <span class="h-px w-12 bg-[#A68A64]"></span>
+            <span>دليل معماري عملي</span>
           </div>
-          <h1 class="text-3xl sm:text-5xl font-black leading-tight">
-            من أول سطر كود...<br />
-            <span class="gold-gradient">لأول دخل حقيقي بالدولار أو الجنيه.</span>
+          <h1 class="hero-parallax text-5xl sm:text-7xl lg:text-8xl font-black leading-[0.98] tracking-tight">
+            كود لدخل.<br />
+            <span class="text-[#A68A64]">من السطر الأول</span><br />
+            لأول صفقة.
           </h1>
-          <p class="text-[#A19D94] text-base sm:text-lg leading-relaxed max-w-2xl">
-            بطّل تشتّت بين مئات الفيديوهات النظرية. دليلك العملي الكامل لبناء مواقع الويب والـ 3D، احتراف الذكاء الاصطناعي، قفل 16 ثغرة أمنية، والعمل كمستقل من اليوم الأول.
+          <p class="text-[#8C8980] text-base sm:text-lg leading-relaxed max-w-xl">
+            باقة رقمية من كتابين: <strong>كتاب الشرح (30 صفحة)</strong> و<strong>دليل التنفيذ العملي</strong>. بدون حشو نظري — بناء مواقع الويب والـ 3D، الذكاء الاصطناعي، إغلاق 16 ثغرة أمنية، والعمل كمستقل.
           </p>
-          <div class="flex flex-col sm:flex-row gap-3 pt-2">
-            <button onclick="scrollToId('order-section')" class="px-7 py-4 bg-[#A68A64] hover:bg-[#C0A278] text-black font-black text-center transition">
-              اطلب الباقة الآن (249 ج.م)
-            </button>
-            <button onclick="scrollToId('hook-preview')" class="px-7 py-4 border border-[#262522] hover:border-[#A68A64] font-bold text-center transition">
-              اقرأ أول 3 صفحات مجاناً
-            </button>
-          </div>
-          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-[#262522]">
-            <div>
-              <div class="text-2xl font-black text-[#D4B996]">30</div>
-              <div class="text-xs text-[#A19D94]">صفحة مصممة للتنفيذ</div>
-            </div>
-            <div>
-              <div class="text-2xl font-black text-[#D4B996]">16</div>
-              <div class="text-xs text-[#A19D94]">ثغرة برمجية وحلها</div>
-            </div>
-            <div>
-              <div class="text-2xl font-black text-[#D4B996]">3D + AI</div>
-              <div class="text-xs text-[#A19D94]">أحدث مهارات السوق</div>
-            </div>
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <button onclick="scrollToId('checkout')" class="btn-primary px-8 font-black text-sm">اطلب الباقة الآن — 249 ج.م</button>
+            <button onclick="switchView('auth')" class="btn-outline px-8 font-bold text-sm">إنشاء حساب / دخول القارئ</button>
           </div>
         </div>
 
-        <div class="md:col-span-5">
-          <div class="glass-card p-6 sm:p-8 relative">
-            <div class="text-xs text-[#A68A64] font-bold mb-2">الباقة تشمل ملفين كاملين:</div>
-            <h3 class="text-2xl font-black mb-4">كود لدخل + دليل التنفيذ</h3>
-            <ul class="space-y-3 text-sm text-[#D6D2C9]">
-              <li class="flex items-start gap-2">
-                <span class="text-[#A68A64] font-bold">✓</span>
-                <span><strong>أساسيات الويب:</strong> HTML5, Flexbox vs Grid, JS والتصميم المتجاوب.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-[#A68A64] font-bold">✓</span>
-                <span><strong>الذكاء الاصطناعي:</strong> الـ 5 جولات لبناء أي موقع وبرومبتات جاهزة.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-[#A68A64] font-bold">✓</span>
-                <span><strong>مواقع وفيديوهات 3D:</strong> Three.js, Spline وبرومبتات إعلانات المنتجات.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-[#A68A64] font-bold">✓</span>
-                <span><strong>الأمان والرفع:</strong> 16 ثغرة أمنية، Git/GitHub، وربط الدومين.</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <span class="text-[#A68A64] font-bold">✓</span>
-                <span><strong>الفريلانس وأول دخل:</strong> مقارنة 7 منصات، معادلة التسعير، وسكربتات العملاء.</span>
-              </li>
-            </ul>
-            <div class="mt-6 pt-4 border-t border-[#262522] flex items-center justify-between">
-              <span class="text-xs text-[#A19D94]">تفعيل بعد مراجعة التحويل</span>
-              <span class="text-xl font-black text-[#D4B996]">249 ج.م</span>
+        <!-- Architectural Book Cover Pair -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4 items-end">
+          <div class="book-cover reveal-img">
+            <div class="text-[10px] tracking-[0.25em] text-[#A68A64] font-bold">VOL. 01</div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black leading-tight">كود<br/>لدخل</div>
+              <div class="text-[11px] text-[#8C8980] mt-2">الدليل المصوّر — 30 صفحة</div>
             </div>
+            <div class="border-t border-[#242320] pt-3 text-[10px] text-[#8C8980]">أحمد أشرف</div>
+          </div>
+          <div class="book-cover light reveal-img translate-y-6">
+            <div class="text-[10px] tracking-[0.25em] text-[#A68A64] font-bold">VOL. 02</div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-black leading-tight">دليل<br/>التنفيذ</div>
+              <div class="text-[11px] text-[#5C5A54] mt-2">10 تطبيقات عملية</div>
+            </div>
+            <div class="border-t border-[#D7D2C6] pt-3 text-[10px] text-[#5C5A54]">WORKBOOK 2026</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Hook Preview Section (First 3 Pages before purchase) -->
-    <section id="hook-preview" class="bg-[#111110] border-y border-[#262522] py-16">
-      <div class="max-w-6xl mx-auto px-4">
-        <div class="text-center max-w-2xl mx-auto mb-10">
-          <span class="text-xs font-bold text-[#A68A64] tracking-wider uppercase">معاينة مجانية قبل الشراء</span>
-          <h2 class="text-2xl sm:text-4xl font-black mt-2">أول 3 صفحات هتغيّر نظرتك للبرمجة والفلوس</h2>
-          <p class="text-sm text-[#A19D94] mt-2">اقرأ الفكرة الأساسية قبل ما تقرر تشترك:</p>
+    <!-- Opposing Marquees -->
+    <section class="border-b hairline py-6 space-y-4 overflow-hidden select-none">
+      <div class="marquee-wrap">
+        <div id="marquee-1" class="marquee-track text-3xl sm:text-5xl font-black tracking-tight text-[#242320]">
+          <span>HTML5 • CSS GRID •</span>
+          <span>THREE.JS 3D •</span>
+          <span>AI WORKFLOWS •</span>
+          <span>16 SECURITY FIXES •</span>
+          <span>FREELANCE 2026 •</span>
+          <span>HTML5 • CSS GRID •</span>
+          <span>THREE.JS 3D •</span>
+          <span>AI WORKFLOWS •</span>
         </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="glass-card p-6 flex flex-col justify-between">
-            <div>
-              <div class="flex justify-between items-center text-xs text-[#A68A64] font-bold mb-4">
-                <span>صفحة 01 من 30</span>
-                <span>الحقيقة اللي محدش بيقولها</span>
-              </div>
-              <h3 class="text-xl font-black mb-3">ليه 90% من اللي بيتعلموا برمجة مش بيعملوا جنيه؟</h3>
-              <p class="text-sm text-[#D6D2C9] leading-relaxed">
-                لأنهم بيحفظوا أكواد نظري شهور طويلة، ولما ييجي عميل حقيقي يطلب موقع سريع ومتأمن يشتغل على الموبايل… بيقفوا عاجزين. السوق في 2026 مش بيدفع على "كم كورس خلّصته"، السوق بيدفع على <strong>نتيجة جاهزة</strong>.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-[#262522] text-xs text-[#A19D94]">
-              الخلاصة: اتعلّم اللي السوق بيشتريه فعلاً.
-            </div>
-          </div>
-
-          <div class="glass-card p-6 flex flex-col justify-between border-[#A68A64]/60">
-            <div>
-              <div class="flex justify-between items-center text-xs text-[#A68A64] font-bold mb-4">
-                <span>صفحة 02 من 30</span>
-                <span>سر السرعة والـ AI</span>
-              </div>
-              <h3 class="text-xl font-black mb-3">المبرمج الذكي بينفّذ في يوم اللي غيره بياخده في أسبوعين</h3>
-              <p class="text-sm text-[#D6D2C9] leading-relaxed">
-                في الكتاب ده مش بنقولك "ابعد عن الذكاء الاصطناعي". بالعكس: بنعلمك <strong>الـ 5 جولات العملية</strong> عشان تخلي Claude و ChatGPT و Gemini يطلعوا لك كود نضيف، آمن، متجاوب، وتضيف عليه لمستك بالـ 3D عشان تبيع بسعر مضاعف.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-[#262522] text-xs text-[#A19D94]">
-              الخلاصة: السرعة + الجودة = أرباح أعلى.
-            </div>
-          </div>
-
-          <div class="glass-card p-6 flex flex-col justify-between">
-            <div>
-              <div class="flex justify-between items-center text-xs text-[#A68A64] font-bold mb-4">
-                <span>صفحة 03 من 30</span>
-                <span>من الكود للعميل</span>
-              </div>
-              <h3 class="text-xl font-black mb-3">أول عميل هو أصعب عميل… بعدها الدنيا بتفتح</h3>
-              <p class="text-sm text-[#D6D2C9] leading-relaxed">
-                عشان كده خصصنا فصل كامل لـ <strong>خطة الـ 30 يوم</strong>: إزاي تبني 3 مشاريع تقنع أي عميل، إزاي تسعّر صح وتغطي عمولة المنصات، وسكربتات جاهزة للنسخ على مستقل وخمسات وواتساب عشان تقفل أول صفقة وأنت واثق.
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-[#262522] text-xs text-[#A19D94]">
-              الخلاصة: أول 200$ بتكسر الحاجز للأبد.
-            </div>
-          </div>
-        </div>
-
-        <div class="text-center mt-8">
-          <button onclick="scrollToId('order-section')" class="px-8 py-3.5 bg-[#A68A64] hover:bg-[#C0A278] text-black font-black transition">
-            عايز أكمّل باقي الـ 30 صفحة الآن
-          </button>
+      </div>
+      <div class="marquee-wrap">
+        <div id="marquee-2" class="marquee-track text-2xl sm:text-4xl font-bold tracking-widest text-[#A68A64]">
+          <span>CODE TO INCOME</span>
+          <span>—</span>
+          <span>EDITION 2026</span>
+          <span>—</span>
+          <span>EBOOKAS (-10%)</span>
+          <span>—</span>
+          <span>CODE TO INCOME</span>
+          <span>—</span>
+          <span>EDITION 2026</span>
         </div>
       </div>
     </section>
 
-    <!-- Order & Payment Section -->
-    <section id="order-section" class="max-w-4xl mx-auto px-4 py-16">
-      <div class="text-center mb-10">
-        <span class="text-xs font-bold text-[#A68A64]">خطوات الطلب والتفعيل اليدوي</span>
-        <h2 class="text-2xl sm:text-4xl font-black mt-2">احصل على الباقة الآن</h2>
-        <p class="text-sm text-[#A19D94] mt-2">بعد التحويل وإرسال الطلب، بيوصلك إيميل تأكيد تلقائي وحالتك بتكون «قيد الانتظار» لحد ما أراجع التحويل وأفعّل لك الكتاب من لوحة التحكم.</p>
-      </div>
-
-      <!-- Payment Methods with Logos -->
-      <div class="grid sm:grid-cols-3 gap-4 mb-8">
-        <!-- InstaPay -->
-        <div class="glass-card p-5 text-center space-y-3">
-          <div class="flex justify-center">
-            <svg class="h-10" viewBox="0 0 180 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="180" height="48" rx="8" fill="#3B1C63"/>
-              <path d="M22 31L30 17L38 31H32.5L30 26L27.5 31H22Z" fill="#00E5FF"/>
-              <text x="52" y="31" fill="#FFFFFF" font-family="Cairo, sans-serif" font-weight="900" font-size="22">InstaPay</text>
-            </svg>
-          </div>
-          <div class="text-sm font-bold text-[#D4B996]">إنستا باي</div>
-          <div class="bg-black/50 border border-[#262522] py-2 px-3 font-mono text-sm tracking-wider select-all">01055559420</div>
-          <button type="button" onclick="copyNumber('01055559420', 'إنستا باي')" class="text-xs text-[#A19D94] hover:text-white underline">نسخ الرقم</button>
-        </div>
-
-        <!-- Vodafone Cash -->
-        <div class="glass-card p-5 text-center space-y-3">
-          <div class="flex justify-center">
-            <svg class="h-10" viewBox="0 0 180 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="180" height="48" rx="8" fill="#E60000"/>
-              <circle cx="28" cy="24" r="11" fill="#FFFFFF"/>
-              <circle cx="29" cy="24" r="5" fill="#E60000"/>
-              <text x="48" y="30" fill="#FFFFFF" font-family="Cairo, sans-serif" font-weight="800" font-size="16">Vodafone Cash</text>
-            </svg>
-          </div>
-          <div class="text-sm font-bold text-[#D4B996]">فودافون كاش</div>
-          <div class="bg-black/50 border border-[#262522] py-2 px-3 font-mono text-sm tracking-wider select-all">01055559420</div>
-          <button type="button" onclick="copyNumber('01055559420', 'فودافون كاش')" class="text-xs text-[#A19D94] hover:text-white underline">نسخ الرقم</button>
-        </div>
-
-        <!-- PayPal -->
-        <div class="glass-card p-5 text-center space-y-3">
-          <div class="flex justify-center">
-            <svg class="h-10" viewBox="0 0 180 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="180" height="48" rx="8" fill="#003087"/>
-              <text x="46" y="31" fill="#009CDE" font-family="Cairo, sans-serif" font-weight="900" font-size="22">Pay</text>
-              <text x="88" y="31" fill="#FFFFFF" font-family="Cairo, sans-serif" font-weight="900" font-size="22">Pal</text>
-            </svg>
-          </div>
-          <div class="text-sm font-bold text-[#D4B996]">باي بال</div>
-          <div class="bg-black/50 border border-[#262522] py-2 px-3 text-xs text-[#A19D94]">تواصل عبر واتساب للرابط</div>
-          <a href="https://wa.me/201055559420?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AF%D9%81%D8%B9%20%D8%A8%D8%A7%D9%8A%20%D8%A8%D8%A7%D9%84" target="_blank" rel="noopener noreferrer" class="text-xs text-[#D4B996] hover:underline inline-block">اطلب رابط PayPal</a>
+    <!-- Hook Preview (First 3 Pages) -->
+    <section id="editions" class="max-w-7xl mx-auto px-5 py-20 border-b hairline">
+      <div class="grid lg:grid-cols-12 gap-8 mb-14">
+        <div class="lg:col-span-4 text-[11px] tracking-[0.25em] text-[#A68A64] font-bold">معاينة مجانية — 03 صفحات</div>
+        <div class="lg:col-span-8">
+          <h2 class="text-3xl sm:text-5xl font-black leading-tight">ليه 90% من اللي بيتعلموا برمجة مش بيعملوا جنيه؟</h2>
         </div>
       </div>
+      <div class="grid md:grid-cols-3 border-t border-r hairline">
+        <article class="p-8 border-b border-l hairline space-y-4">
+          <div class="text-xs text-[#A68A64] font-bold tracking-widest">01 / 30</div>
+          <h3 class="text-xl font-black">السوق بيدفع على النتيجة، مش الشهادة</h3>
+          <p class="text-sm text-[#8C8980] leading-relaxed">حفظ الكود نظرياً لا يبيع. العميل في 2026 يريد موقعاً سريعاً، متجاوباً مع الهاتف، ومؤمّناً يرفع مبيعاته.</p>
+        </article>
+        <article class="p-8 border-b border-l hairline space-y-4 bg-[#11110F]">
+          <div class="text-xs text-[#A68A64] font-bold tracking-widest">02 / 30</div>
+          <h3 class="text-xl font-black">سر الـ 5 جولات مع الذكاء الاصطناعي</h3>
+          <p class="text-sm text-[#8C8980] leading-relaxed">بدل أن يخرج لك الذكاء الاصطناعي كوداً مكسوراً، تعلم كيف تقود Claude وChatGPT وGemini لتنفيذ مشروع كامل في يوم واحد.</p>
+        </article>
+        <article class="p-8 border-b border-l hairline space-y-4">
+          <div class="text-xs text-[#A68A64] font-bold tracking-widest">03 / 30</div>
+          <h3 class="text-xl font-black">أول عميل يكسر الحاجز للأبد</h3>
+          <p class="text-sm text-[#8C8980] leading-relaxed">خطة عملية لمدة 30 يوماً: معرض أعمال من 3 مشاريع، معادلة التسعير لتغطية العمولات، وسكربتات جاهزة لإغلاق الصفقات.</p>
+        </article>
+      </div>
+    </section>
 
-      <!-- Order Form -->
-      <div class="glass-card p-6 sm:p-8">
-        <form id="order-form" class="space-y-4">
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold mb-1 text-[#A19D94]">الاسم بالكامل</label>
-              <input type="text" id="cust-name" required placeholder="مثال: محمد علي" class="w-full bg-[#0C0C0B] border border-[#262522] px-4 py-3 text-sm focus:border-[#A68A64] outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold mb-1 text-[#A19D94]">البريد الإلكتروني (Gmail)</label>
-              <input type="email" id="cust-email" required placeholder="example@gmail.com" class="w-full bg-[#0C0C0B] border border-[#262522] px-4 py-3 text-sm focus:border-[#A68A64] outline-none" />
-            </div>
+    <!-- Numbered Editorial Index (01-04) with Hover Preview -->
+    <section id="index-list" class="max-w-7xl mx-auto px-5 py-20 border-b hairline">
+      <div class="text-[11px] tracking-[0.25em] text-[#A68A64] font-bold mb-10">فهرس المحتوى — 01 إلى 04</div>
+      <div class="divide-y divide-[#242320] border-y hairline">
+        <div class="index-row py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer hover:bg-[#11110F] px-2 transition"
+             data-num="01" data-title="أساسيات الويب + AI" data-sub="الصفحات 03–12">
+          <div class="flex items-baseline gap-6">
+            <span class="text-sm font-bold text-[#A68A64]">01</span>
+            <h3 class="text-2xl sm:text-4xl font-black">أساسيات الويب وهندسة الـ AI</h3>
           </div>
-
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-bold mb-1 text-[#A19D94]">طريقة الدفع المستخدمة</label>
-              <select id="cust-method" class="w-full bg-[#0C0C0B] border border-[#262522] px-4 py-3 text-sm focus:border-[#A68A64] outline-none">
-                <option value="إنستا باي (01055559420)">إنستا باي (01055559420)</option>
-                <option value="فودافون كاش (01055559420)">فودافون كاش (01055559420)</option>
-                <option value="باي بال (PayPal)">باي بال (PayPal)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold mb-1 text-[#A19D94]">الرقم أو المرجع الذي حوّلت منه</label>
-              <input type="text" id="cust-ref" required placeholder="مثال: 010xxxxxxx أو رقم العملية" class="w-full bg-[#0C0C0B] border border-[#262522] px-4 py-3 text-sm focus:border-[#A68A64] outline-none" />
-            </div>
+          <span class="text-xs text-[#8C8980]">ص 03 — 12</span>
+        </div>
+        <div class="index-row py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer hover:bg-[#11110F] px-2 transition"
+             data-num="02" data-title="مواقع وفيديوهات 3D" data-sub="الصفحات 13–18">
+          <div class="flex items-baseline gap-6">
+            <span class="text-sm font-bold text-[#A68A64]">02</span>
+            <h3 class="text-2xl sm:text-4xl font-black">مواقع وفيديوهات الـ 3D</h3>
           </div>
+          <span class="text-xs text-[#8C8980]">ص 13 — 18</span>
+        </div>
+        <div class="index-row py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer hover:bg-[#11110F] px-2 transition"
+             data-num="03" data-title="الرفع والأمان (16 ثغرة)" data-sub="الصفحات 19–25">
+          <div class="flex items-baseline gap-6">
+            <span class="text-sm font-bold text-[#A68A64]">03</span>
+            <h3 class="text-2xl sm:text-4xl font-black">الرفع السحابي وموسوعة الـ 16 ثغرة</h3>
+          </div>
+          <span class="text-xs text-[#8C8980]">ص 19 — 25</span>
+        </div>
+        <div class="index-row py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer hover:bg-[#11110F] px-2 transition"
+             data-num="04" data-title="الفريلانس وأول دخل" data-sub="الصفحات 26–30">
+          <div class="flex items-baseline gap-6">
+            <span class="text-sm font-bold text-[#A68A64]">04</span>
+            <h3 class="text-2xl sm:text-4xl font-black">الفريلانس وخطة الـ 30 يوم</h3>
+          </div>
+          <span class="text-xs text-[#8C8980]">ص 26 — 30</span>
+        </div>
+      </div>
+    </section>
 
-          <button type="submit" id="order-submit-btn" class="w-full py-4 bg-[#A68A64] hover:bg-[#C0A278] text-black font-black text-base transition">
-            تأكيد إرسال الطلب (بانتظار التفعيل اليدوي)
-          </button>
+    <!-- Checkout Section -->
+    <section id="checkout" class="max-w-5xl mx-auto px-5 py-20 border-b hairline">
+      <div class="mb-12">
+        <div class="text-[11px] tracking-[0.25em] text-[#A68A64] font-bold mb-3">CHECKOUT</div>
+        <h2 class="text-3xl sm:text-5xl font-black">إتمام الطلب وتأكيد التحويل</h2>
+        <p class="text-sm text-[#8C8980] mt-3">حوّل على أحد الحسابات التالية، ثم سجّل طلبك ليصلك إيميل تأكيد تلقائي وينتظر التفعيل اليدوي.</p>
+      </div>
+
+      <!-- Payment Methods -->
+      <div class="grid sm:grid-cols-3 border-t border-r hairline mb-10">
+        <div class="p-6 border-b border-l hairline space-y-3">
+          <div class="text-xs text-[#A68A64] font-bold">01 — إنستا باي (InstaPay)</div>
+          <div class="text-xl font-black ltr text-right select-all">01055559420</div>
+          <button type="button" onclick="copyText('01055559420')" class="text-xs underline text-[#8C8980] hover:text-[#F4F1EA]">نسخ الرقم</button>
+        </div>
+        <div class="p-6 border-b border-l hairline space-y-3">
+          <div class="text-xs text-[#A68A64] font-bold">02 — فودافون كاش</div>
+          <div class="text-xl font-black ltr text-right select-all">01055559420</div>
+          <button type="button" onclick="copyText('01055559420')" class="text-xs underline text-[#8C8980] hover:text-[#F4F1EA]">نسخ الرقم</button>
+        </div>
+        <div class="p-6 border-b border-l hairline space-y-3">
+          <div class="text-xs text-[#A68A64] font-bold">03 — باي بال (PayPal)</div>
+          <div class="text-sm text-[#8C8980]">اطلب رابط الدفع مباشرة عبر واتساب</div>
+          <a href="https://wa.me/201055559420" target="_blank" rel="noopener noreferrer" class="text-xs underline text-[#A68A64] inline-block">تواصل على واتساب</a>
+        </div>
+      </div>
+
+      <!-- Coupon + Order Form -->
+      <form id="order-form" class="border hairline p-6 sm:p-10 space-y-6 bg-[#11110F]">
+        <!-- Coupon Row -->
+        <div class="flex flex-col sm:flex-row gap-3 pb-6 border-b hairline items-stretch sm:items-end">
+          <div class="flex-1">
+            <label for="coupon-input" class="block text-xs text-[#8C8980] mb-1">كود الخصم (اختياري)</label>
+            <input id="coupon-input" type="text" placeholder="أدخل كود الخصم" class="w-full px-4 text-sm ltr text-left uppercase" />
+          </div>
+          <button type="button" onclick="applyCoupon()" class="btn-outline px-6 text-xs font-bold">تطبيق الكود</button>
+          <div class="sm:text-left">
+            <div class="text-[11px] text-[#8C8980]">الإجمالي المطلوب</div>
+            <div id="final-price-display" class="text-2xl font-black text-[#A68A64]">249 ج.م</div>
+          </div>
+        </div>
+        <div id="coupon-msg" class="text-xs"></div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="cust-name" class="block text-xs text-[#8C8980] mb-1">الاسم بالكامل</label>
+            <input id="cust-name" type="text" required class="w-full px-4 text-sm" />
+          </div>
+          <div>
+            <label for="cust-email" class="block text-xs text-[#8C8980] mb-1">البريد الإلكتروني (Gmail)</label>
+            <input id="cust-email" type="email" required class="w-full px-4 text-sm ltr text-left" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label for="cust-method" class="block text-xs text-[#8C8980] mb-1">طريقة الدفع</label>
+            <select id="cust-method" class="w-full px-4 text-sm">
+              <option value="إنستا باي (01055559420)">إنستا باي (01055559420)</option>
+              <option value="فودافون كاش (01055559420)">فودافون كاش (01055559420)</option>
+              <option value="باي بال (PayPal)">باي بال (PayPal)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cust-ref" class="block text-xs text-[#8C8980] mb-1">الرقم أو مرجع التحويل</label>
+            <input id="cust-ref" type="text" required class="w-full px-4 text-sm ltr text-left" />
+          </div>
+        </div>
+
+        <button type="submit" id="order-btn" class="w-full btn-primary font-black text-sm">
+          تأكيد إرسال الطلب (بانتظار التفعيل اليدوي)
+        </button>
+
+        <div id="order-feedback" class="hidden border border-[#A68A64] p-5 bg-[#0C0C0B] space-y-3">
+          <div class="font-black text-[#A68A64]">⏳ تم تسجيل طلبك بنجاح — قيد المراجعة</div>
+          <p id="order-feedback-text" class="text-sm text-[#8C8980]"></p>
+          <a id="wa-confirm" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline inline-flex items-center px-6 text-xs font-bold">
+            إرسال رسالة التحويل على واتساب (01055559420)
+          </a>
+        </div>
+      </form>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="max-w-7xl mx-auto px-5 py-20">
+      <div class="text-[11px] tracking-[0.25em] text-[#A68A64] font-bold mb-10">آراء القرّاء</div>
+      <div class="grid lg:grid-cols-12 gap-12">
+        <form id="review-form" class="lg:col-span-4 space-y-4">
+          <input id="rev-name" type="text" required placeholder="اسمك" class="w-full px-4 text-sm" />
+          <select id="rev-stars" class="w-full px-4 text-sm">
+            <option value="5">5 / 5 — ممتاز</option>
+            <option value="4">4 / 5 — جيد جداً</option>
+            <option value="3">3 / 5 — جيد</option>
+          </select>
+          <textarea id="rev-text" rows="3" required placeholder="اكتب رأيك في الباقة..." class="w-full p-4 text-sm"></textarea>
+          <button type="submit" class="w-full btn-primary font-bold text-sm">نشر الرأي</button>
         </form>
-
-        <!-- Pending Approval Message -->
-        <div id="order-pending-box" class="hidden mt-6 p-5 bg-amber-500/10 border border-amber-500/40 space-y-3">
-          <div class="flex items-center gap-2 text-amber-400 font-black text-lg">
-            <span>⏳</span>
-            <span>طلبك في انتظار المراجعة والتفعيل</span>
-          </div>
-          <p class="text-sm text-[#D6D2C9] leading-relaxed">
-            تم تسجيل طلبك بنجاح وتم إرسال إيميل تأكيد تلقائي إلى: <strong id="pending-email-text" class="text-white"></strong>. لن يُفتح الكتاب إلا بعد مراجعتي للتحويل وتفعيله من لوحة التحكم.
-          </p>
-          <div class="flex flex-col sm:flex-row gap-3 pt-2">
-            <a id="wa-confirm-link" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm text-center">
-              أرسل رسالة التحويل على واتساب (01055559420)
-            </a>
-            <a id="gmail-confirm-link" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-3 bg-[#262522] hover:bg-[#3a3833] text-white font-bold text-sm text-center">
-              فتح Gmail كخيار إضافي
-            </a>
-          </div>
-          <p id="emailjs-status-note" class="text-xs text-[#A19D94]"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Reviews Section (Read + Write) -->
-    <section id="reviews-section" class="bg-[#111110] border-t border-[#262522] py-16">
-      <div class="max-w-6xl mx-auto px-4">
-        <div class="text-center mb-10">
-          <h2 class="text-2xl sm:text-4xl font-black">آراء القرّاء</h2>
-          <p class="text-sm text-[#A19D94] mt-2">اقرأ تجارب الناس، أو اكتب رأيك بنفسك الآن</p>
-        </div>
-
-        <div class="grid lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-4">
-            <div class="glass-card p-6">
-              <h3 class="font-black text-lg mb-4">اكتب رأيك</h3>
-              <form id="review-form" class="space-y-3">
-                <div>
-                  <label class="block text-xs text-[#A19D94] mb-1">اسمك</label>
-                  <input type="text" id="rev-name" required placeholder="مثال: كريم حسن" class="w-full bg-[#0C0C0B] border border-[#262522] px-3 py-2.5 text-sm outline-none focus:border-[#A68A64]" />
-                </div>
-                <div>
-                  <label class="block text-xs text-[#A19D94] mb-1">التقييم</label>
-                  <select id="rev-stars" class="w-full bg-[#0C0C0B] border border-[#262522] px-3 py-2.5 text-sm outline-none focus:border-[#A68A64]">
-                    <option value="5">⭐⭐⭐⭐⭐ (5/5 ممتاز)</option>
-                    <option value="4">⭐⭐⭐⭐ (4/5 جيد جداً)</option>
-                    <option value="3">⭐⭐⭐ (3/5 جيد)</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs text-[#A19D94] mb-1">رأيك في الكتاب</label>
-                  <textarea id="rev-text" required rows="3" placeholder="اكتب تجربتك مع الكتاب..." class="w-full bg-[#0C0C0B] border border-[#262522] px-3 py-2.5 text-sm outline-none focus:border-[#A68A64]"></textarea>
-                </div>
-                <button type="submit" class="w-full py-3 bg-[#A68A64] hover:bg-[#C0A278] text-black font-bold text-sm">نشر الرأي</button>
-              </form>
-            </div>
-          </div>
-
-          <div class="lg:col-span-8">
-            <div id="reviews-list" class="grid sm:grid-cols-2 gap-4"></div>
-          </div>
-        </div>
+        <div id="reviews-list" class="lg:col-span-8 grid sm:grid-cols-2 gap-6"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- ==================== VIEW 2: READER PAGE (30 PAGES + PDF DOWNLOAD) ==================== -->
-  <section id="view-reader" class="hidden max-w-5xl mx-auto px-4 py-12 min-h-[75vh]">
-    <div id="reader-gate" class="max-w-md mx-auto glass-card p-6 sm:p-8 text-center space-y-4">
-      <h2 class="text-2xl font-black">دخول القارئ / حالة التفعيل</h2>
-      <p class="text-sm text-[#A19D94]">أدخل البريد الإلكتروني الذي طلبت به الكتاب لفتح الـ 30 صفحة أو معرفة حالة طلبك.</p>
-      <input type="email" id="reader-email-input" placeholder="example@gmail.com" class="w-full bg-[#0C0C0B] border border-[#262522] px-4 py-3 text-sm outline-none focus:border-[#A68A64]" />
-      <button onclick="checkReaderAccess()" class="w-full py-3 bg-[#A68A64] hover:bg-[#C0A278] text-black font-black">تحقق وافتح الكتاب</button>
-      <div id="reader-status-msg" class="text-sm pt-2"></div>
-    </div>
-
-    <div id="reader-unlocked" class="hidden space-y-6">
-      <div class="glass-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-[#A68A64]">
-        <div>
-          <span class="text-xs font-bold text-emerald-400">✓ تم تفعيل حسابك بنجاح</span>
-          <h2 class="text-2xl font-black mt-1">كود لدخل — النسخة الكاملة (30 صفحة)</h2>
-          <p class="text-xs text-[#A19D94]">تأليف وتنفيذ: أحمد أشرف</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <a href="codetoincomewiseguard30pahmedashraf.pdf" download class="px-5 py-3 bg-[#A68A64] hover:bg-[#C0A278] text-black font-black text-sm">
-            ⬇ تنزيل الكتاب PDF
-          </a>
-          <button onclick="logoutReader()" class="px-4 py-3 border border-[#262522] text-xs text-[#A19D94] hover:text-white">خروج</button>
-        </div>
+  <!-- ==================== VIEW: AUTH (SIGN UP / LOGIN) ==================== -->
+  <section id="view-auth" class="hidden max-w-md mx-auto px-5 py-20 min-h-[75vh]">
+    <div class="border hairline p-8 bg-[#11110F] space-y-6">
+      <div class="flex border-b hairline">
+        <button onclick="setAuthTab('login')" id="tab-login" class="flex-1 pb-3 text-sm font-black border-b-2 border-[#A68A64]">تسجيل الدخول</button>
+        <button onclick="setAuthTab('signup')" id="tab-signup" class="flex-1 pb-3 text-sm text-[#8C8980]">إنشاء حساب</button>
       </div>
-
-      <div id="book-pages-container" class="space-y-4"></div>
+      <form id="auth-form" class="space-y-4">
+        <div>
+          <label for="auth-email" class="block text-xs text-[#8C8980] mb-1">البريد الإلكتروني</label>
+          <input id="auth-email" type="email" required class="w-full px-4 text-sm ltr text-left" />
+        </div>
+        <div>
+          <label for="auth-password" class="block text-xs text-[#8C8980] mb-1">كلمة المرور (6 أحرف على الأقل)</label>
+          <input id="auth-password" type="password" required minlength="6" class="w-full px-4 text-sm ltr text-left" />
+        </div>
+        <button type="submit" id="auth-submit-btn" class="w-full btn-primary font-black text-sm">دخول</button>
+      </form>
+      <div id="auth-msg" class="text-xs"></div>
     </div>
   </section>
 
-  <!-- ==================== VIEW 3: ADMIN DASHBOARD ==================== -->
-  <section id="view-admin" class="hidden max-w-6xl mx-auto px-4 py-12 min-h-[75vh]">
-    <div id="admin-gate" class="max-w-sm mx-auto glass-card p-6 text-center space-y-4">
-      <h2 class="text-xl font-black">لوحة تحكم الأدمن</h2>
-      <p class="text-xs text-[#A19D94]">كلمة المرور: <code class="text-[#D4B996]">ahmed2026</code></p>
-      <input type="password" id="admin-pass-input" placeholder="كلمة المرور" class="w-full bg-[#0C0C0B] border border-[#262522] px-4 py-3 text-sm outline-none focus:border-[#A68A64]" />
-      <button onclick="loginAdmin()" class="w-full py-3 bg-[#A68A64] hover:bg-[#C0A278] text-black font-black">دخول</button>
-      <div id="admin-err" class="text-xs text-red-400"></div>
+  <!-- ==================== VIEW: BOOK (MEMBER AREA) ==================== -->
+  <section id="view-book" class="hidden max-w-5xl mx-auto px-5 py-20 min-h-[75vh]">
+    <div id="book-area-content"></div>
+  </section>
+
+  <!-- ==================== VIEW: ADMIN (SUPABASE AUTH PROTECTED) ==================== -->
+  <section id="view-admin" class="hidden max-w-6xl mx-auto px-5 py-20 min-h-[75vh]">
+    <div id="admin-gate" class="max-w-sm mx-auto border hairline p-8 bg-[#11110F] space-y-4">
+      <h2 class="text-xl font-black">لوحة الإدارة المؤمّنة</h2>
+      <p class="text-xs text-[#8C8980]">الدخول محمي عبر Supabase Auth. استخدم إيميل الأدمن وكلمة المرور الخاصة بك.</p>
+      <form id="admin-login-form" class="space-y-3">
+        <input id="admin-email" type="email" required placeholder="بريد الأدمن" class="w-full px-4 text-sm ltr text-left" />
+        <input id="admin-pass" type="password" required placeholder="كلمة المرور" class="w-full px-4 text-sm ltr text-left" />
+        <button type="submit" class="w-full btn-primary font-black text-sm">تسجيل دخول الأدمن</button>
+      </form>
+      <div id="admin-msg" class="text-xs text-red-400"></div>
     </div>
 
-    <div id="admin-panel" class="hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#262522] pb-4">
+    <div id="admin-dashboard" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b hairline pb-4">
         <div>
-          <h2 class="text-2xl font-black">لوحة التحكم — تفعيل الطلبات (مربوطة بـ Supabase)</h2>
-          <p class="text-xs text-[#A19D94]">راجع تحويلات العملاء واضغط «تفعيل الكتاب» لفتح الـ 30 صفحة عندهم فوراً على أي جهاز.</p>
+          <h2 class="text-2xl font-black">إدارة الطلبات والتفعيل</h2>
+          <p class="text-xs text-[#8C8980]">فعّل أي طلب ليظهر الكتاب فوراً في صفحة «الكتاب» لدى العميل.</p>
         </div>
         <div class="flex gap-2">
-          <button onclick="renderAdminOrders()" class="px-4 py-2 bg-[#262522] text-xs hover:bg-[#3a3833]">تحديث القائمة ↻</button>
-          <button onclick="logoutAdmin()" class="px-4 py-2 border border-[#262522] text-xs hover:border-[#A68A64]">تسجيل خروج</button>
+          <button onclick="loadAdminOrders()" class="btn-outline px-4 text-xs">تحديث</button>
+          <button onclick="handleLogout()" class="btn-outline px-4 text-xs">خروج</button>
         </div>
       </div>
-
-      <div class="glass-card p-5 flex flex-col sm:flex-row items-center gap-3">
-        <label class="text-sm font-bold whitespace-nowrap">تغيير اسم الموقع:</label>
-        <input type="text" id="admin-brand-input" class="flex-1 w-full bg-[#0C0C0B] border border-[#262522] px-3 py-2 text-sm outline-none" />
-        <button onclick="updateBrandName()" class="px-5 py-2 bg-[#A68A64] text-black font-bold text-sm">حفظ الاسم</button>
-      </div>
-
-      <div class="glass-card overflow-x-auto">
+      <div class="overflow-x-auto border hairline">
         <table class="w-full text-sm text-right">
-          <thead class="bg-black/50 text-[#A19D94] text-xs border-b border-[#262522]">
+          <thead class="bg-[#141412] text-xs text-[#8C8980] border-b hairline">
             <tr>
-              <th class="p-3">العميل</th>
-              <th class="p-3">الإيميل</th>
-              <th class="p-3">طريقة الدفع</th>
-              <th class="p-3">رقم التحويل</th>
-              <th class="p-3">الحالة</th>
-              <th class="p-3">إجراء</th>
+              <th class="p-4">العميل</th>
+              <th class="p-4">الإيميل</th>
+              <th class="p-4">الطريقة</th>
+              <th class="p-4">المرجع</th>
+              <th class="p-4">الخصم / السعر</th>
+              <th class="p-4">الحالة</th>
+              <th class="p-4">إجراء</th>
             </tr>
           </thead>
-          <tbody id="admin-orders-tbody" class="divide-y divide-[#262522]"></tbody>
+          <tbody id="admin-tbody" class="divide-y divide-[#242320]"></tbody>
         </table>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="border-t border-[#262522] py-8 text-center text-xs text-[#A19D94]">
-    <p>© 2026 جميع الحقوق محفوظة — Ahmed Ashraf Ramadan</p>
+  <footer class="border-t hairline py-10 px-5 text-center space-y-2 text-xs text-[#8C8980]">
+    <p>© 2026 مكتبة الكود — جميع الحقوق محفوظة.</p>
+    <p class="tracking-wide text-[#5C5A54]">Designed &amp; Developed by Ahmed Ashraf Ramadan</p>
   </footer>
 
   <script>
-    // ==================== SUPABASE INIT ====================
+    // ==================== CONFIG (PUBLIC CLIENT KEYS ONLY) ====================
     const SUPABASE_URL = 'https://ftryyyrdeertuhinzuqx.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_KL726JZj87I6ZUjIafMcfg_d7Xwo8iI';
-    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const ADMIN_EMAIL = 'ahmed123ashraf3345@gmail.com';
+    const OWNER_PHONE = '01055559420';
+    const COUPON_CODE = 'EBOOKAS';
+    const BASE_PRICE = 249;
 
-    // ==================== EMAILJS INIT ====================
     const EMAILJS_PUBLIC_KEY = 'ba7sNKNKd_peSElWA';
     const EMAILJS_SERVICE_ID = 'service_uh1q69q';
     const EMAILJS_TEMPLATE_ID = 'template_1aqbzd2';
-    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
 
-    // ==================== CONFIG & DEFAULT DATA ====================
-    const ADMIN_PASS = 'ahmed2026';
-    const OWNER_PHONE = '01055559420';
+    let sb = null;
+    let appliedDiscount = false;
+    let authMode = 'login';
+    let currentUser = null;
 
-    const DEFAULT_REVIEWS = [
-      { name: 'عمر طارق', stars: 5, text: 'أكتر حاجة عجبتني إن الكتاب عملي ومفيش رغي نظري. جزء الـ 16 ثغرة لوحده يستاهل السعر.' },
-      { name: 'سارة محمود', stars: 5, text: 'خطة الـ 30 يوم والسكربتات خلتني أقدم على مستقل وأنا فاهمة بكتب إيه.' }
-    ];
+    const BOOK_30 = Array.from({ length: 30 }, (_, i) => ({
+      p: i + 1,
+      title: [
+        'الغلاف: كود لدخل (2026)', 'خريطة الكتاب', 'إزاي الويب بيشتغل؟', 'مقارنة المسارات',
+        'بيئة العمل والأدوات', 'هيكل HTML5 الدلالي', 'Flexbox vs CSS Grid', 'التصميم المتجاوب',
+        'أهم مهارات JavaScript', 'هندسة البرومبت', 'الـ 5 جولات مع AI', 'أقوى 6 أدوات AI',
+        'مواقع الـ 3D التفاعلية', 'أدوات الـ 3D Web', 'أول مشهد Three.js', 'فيديوهات 3D إعلانية',
+        'مقارنة أدوات الفيديو', 'برومبتات إعلان 3D', 'أوامر Git وGitHub', 'مقارنة 5 استضافات',
+        'ربط الدومين وSSL', 'الحماية: ثغرات 1–8', 'الحماية: ثغرات 9–16', 'Security Headers',
+        'السرعة والـ SEO', '3 مشاريع بورتفوليو', '7 منصات عمل حر', 'معادلة التسعير والعقود',
+        'سكربتات جاهزة للنسخ', 'خطة الـ 30 يوم'
+      ][i]
+    }));
 
-    const BOOK_30_PAGES = [
-      { p: 1, title: 'الغلاف: كود لدخل (EDITION 2026)', body: 'رحلتك الكاملة من الصفر إلى بناء مواقع الويب، مواقع وفيديوهات الـ 3D، احتراف الذكاء الاصطناعي، إغلاق 16 ثغرة أمنية، والعمل كمستقل وتحقيق أول دخل.' },
-      { p: 2, title: 'خريطة الكتاب (فهرس الـ 30 صفحة)', body: 'الجزء 01: أساسيات الويب (3-9) | الجزء 02: الذكاء الاصطناعي (10-12) | الجزء 03: مواقع وفيديوهات 3D (13-18) | الجزء 04: الرفع والدومين (19-21) | الجزء 05: الأمان والثغرات (22-25) | الجزء 06: الفريلانس وأول دخل (26-30).' },
-      { p: 3, title: 'إزاي الويب بيشتغل في أقل من ثانية؟', body: '1. المتصفح (Client) يرسل طلب. 2. دليل الأسماء (DNS) يحوّل الاسم لـ IP. 3. الاستضافة (Server) ترسل الملفات. 4. قفل الأمان (HTTPS) يشفر البيانات.' },
-      { p: 4, title: 'مقارنة المسارات: Frontend vs Backend vs Full-Stack vs No-Code', body: 'الخلاصة الذكية: ابدأ بـ Front-end + أدوات الذكاء الاصطناعي + Supabase عشان تسلّم مواقع كاملة بأعلى سعر وأقصر وقت.' },
-      { p: 5, title: 'الأدوات الأساسية في بيئة العمل', body: 'VS Code مع Live Server و Prettier، أدوات المطور Chrome DevTools (F12)، Git & GitHub، ومحرر Cursor.' },
-      { p: 6, title: 'أول كود حقيقي: هيكل HTML5 الدلالي', body: 'استخدام الوسوم الدلالية (header, main, section, footer) مع lang="ar" dir="rtl" ووسم viewport بيساعد Google يفهم موقعك.' },
-      { p: 7, title: 'التخطيط الحديث: Flexbox vs CSS Grid', body: 'Flexbox لبُعد واحد (شريط علوي، أزرار)، و CSS Grid لبُعدين (شبكة بطاقات، معارض، لوحات تحكم).' },
-      { p: 8, title: 'التصميم المتجاوب وقاعدة الألوان 60-30-10', body: '60% خلفية هادئة، 30% لون ثانوي، 10% لون تمييز للأزرار المهمة (CTA). ارتفاع الأزرار 44px وحجم الخط لا يقل عن 16px.' },
-      { p: 9, title: 'أهم 3 مهارات JavaScript في كل مشروع', body: 'اختيار العناصر بأمان بـ textContent بدلاً من innerHTML لمنع XSS، التفاعل مع الأحداث، وجلب البيانات بـ fetch().' },
-      { p: 10, title: 'هندسة البرومبت: ضعيف vs احترافي', body: 'البرومبت الاحترافي يحدد الدور (Front-end + UX)، الهدف (حجز واتساب)، الألوان، الأقسام، والاتجاه RTL مع Mobile-First.' },
-      { p: 11, title: 'الـ 5 جولات العملية لبناء أي موقع مع AI', body: '1. التخطيط والمحتوى. 2. التصميم والكود. 3. التفاعل والمنطق. 4. الأمان والـ SEO. 5. التصحيح المحدد للأخطاء.' },
-      { p: 12, title: 'مقارنة أقوى 6 أدوات AI لبناء المواقع', body: 'Claude (كود نضيف)، ChatGPT (تخطيط وتسويق)، Gemini (نافذة سياق ضخمة و SEO)، Cursor، v0، و GitHub Copilot.' },
-      { p: 13, title: 'مواقع الـ 3D التفاعلية: ليه بتتباع بسعر مضاعف؟', body: 'استخدم نماذج .glb مضغوطة بـ Draco تحت 3MB، إضاءة Studio بسيطة، وفعّل Lazy Loading للموبايل.' },
-      { p: 14, title: 'أفضل أدوات بناء مواقع الـ 3D', body: 'Spline (No-Code سريع)، Three.js (تحكم برمجي كامل)، React Three Fiber، و GSAP ScrollTrigger.' },
-      { p: 15, title: 'أول مشهد 3D تفاعلي بـ Three.js', body: 'إنشاء Scene و Camera و WebGLRenderer مع IcosahedronGeometry وتحديد PixelRatio إلى 2 كحد أقصى.' },
-      { p: 16, title: 'إزاي تطلع فيديوهات 3D تبيع للبراندات؟', body: 'أول ثانيتين Hook بحركة سريعة + لقطة تفاصيل Macro + نهاية CTA بمقاسين 9:16 و 16:9.' },
-      { p: 17, title: 'مقارنة أدوات الفيديو: Blender vs Cinema 4D vs Spline vs AI', body: 'Blender مجاني واحترافي، Cinema 4D للوكالات، Spline للسرعة، و Veo/Runway/Kling بدون جهاز قوي.' },
-      { p: 18, title: 'خطة إعلان 3D + برومبتات جاهزة', body: 'برومبت كشف منتج (Product Reveal) وبرومبت لقطة قريبة (Macro Detail) ثم تركيب الصوت في CapCut أو DaVinci Resolve.' },
-      { p: 19, title: 'أهم أوامر Git و GitHub اليومية', body: 'git init, git add ., git commit, git branch -M main, git push -u origin main. تأكد من وجود .env داخل .gitignore.' },
-      { p: 20, title: 'مقارنة أفضل 5 منصات استضافة (2026)', body: 'Vercel، Cloudflare Pages، Netlify، GitHub Pages، و cPanel.' },
-      { p: 21, title: 'ربط الدومين الخاص (DNS + SSL)', body: 'إعداد A Record (@)، و CNAME (www)، و TXT للتحقق من ملكية جوجل. اشتر الدومين دائماً باسم العميل.' },
-      { p: 22, title: 'موسوعة الحماية (1/2): أخطر 8 ثغرات', body: 'XSS، SQL Injection، NoSQL Injection، IDOR/Access، CSRF، SSRF، Exposed .env، و Weak Auth.' },
-      { p: 23, title: 'موسوعة الحماية (2/2): باقي الثغرات 9–16', body: 'File Upload، Path Traversal، Command Injection، Clickjacking، CORS، Open Redirect، No Rate Limit، و Supply Chain.' },
-      { p: 24, title: 'أهم رؤوس الأمان (Security Headers)', body: 'إضافة X-Frame-Options: DENY و X-Content-Type-Options: nosniff و Referrer-Policy و Strict-Transport-Security في vercel.json.' },
-      { p: 25, title: 'السرعة (Core Web Vitals) والـ SEO التقني', body: 'صور WebP، loading="lazy"، عنوان فريد ووصف Meta و h1 واحد، sitemap.xml، robots.txt، و Open Graph للواتساب.' },
-      { p: 26, title: 'معرض الأعمال: 3 مشاريع تقنع أي عميل', body: '1. Landing Page محلية. 2. بورتفوليو 3D تفاعلي. 3. متجر بطلب واتساب.' },
-      { p: 27, title: 'مقارنة أشهر 7 منصات العمل الحر (2026)', body: 'مستقل، خمسات، كفيل، أريد، Upwork، Fiverr، و Freelancer مع نسب العمولات.' },
-      { p: 28, title: 'معادلة التسعير الصح وحماية حقك', body: 'اقسم المبلغ الصافي على (1 - نسبة العمولة). مثال: لصافي 200$ بعد عمولة 20% اعرض 250$. العربون 30-50% قبل العمل.' },
-      { p: 29, title: 'سكربتات جاهزة للنسخ (مستقل / واتساب / التعديلات)', body: 'نموذج عرض Proposal مخصص، رسالة أول عميل محلي، ورد دبلوماسي لطلب زيادة خارج الاتفاق.' },
-      { p: 30, title: 'خطة الـ 30 يوم لأول دخل حقيقي', body: 'الأسبوع 1: الأساسيات. الأسبوع 2: البورتفوليو والـ 3D. الأسبوع 3: الظهور والصيد (20-30 عرض). الأسبوع 4: أول صفقة والتسليم.' }
-    ];
+    function copyText(t) { navigator.clipboard.writeText(t); }
+    function toggleDrawer() { document.getElementById('mobile-drawer').classList.toggle('hidden'); }
+    document.getElementById('mobile-toggle').addEventListener('click', toggleDrawer);
 
-    // ==================== NAVIGATION ====================
-    function switchView(viewName) {
-      ['view-home', 'view-reader', 'view-admin'].forEach(id => document.getElementById(id).classList.add('hidden'));
-      document.getElementById('view-' + viewName).classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (viewName === 'admin' && !document.getElementById('admin-panel').classList.contains('hidden')) {
-        renderAdminOrders();
+    function scrollToId(id) {
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 60);
+    }
+
+    function switchView(name) {
+      ['view-home', 'view-auth', 'view-book', 'view-admin'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById('view-' + name).classList.remove('hidden');
+      window.scrollTo({ top: 0 });
+      if (name === 'book') renderBookArea();
+      if (name === 'admin') checkAdminView();
+    }
+
+    // ==================== WELCOME 10% MODAL ====================
+    function closeWelcomeModal() {
+      document.getElementById('welcome-modal').classList.add('hidden');
+      sessionStorage.setItem('welcome_seen', '1');
+    }
+
+    document.getElementById('welcome-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('welcome-email').value.trim().toLowerCase();
+      const msg = document.getElementById('welcome-msg');
+      const btn = document.getElementById('welcome-submit');
+      btn.disabled = true;
+
+      try {
+        if (sb) await sb.from('subscribers').upsert({ email, coupon: COUPON_CODE }, { onConflict: 'email' });
+        if (window.emailjs) {
+          await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+            to_name: 'صديقي',
+            to_email: email,
+            payment_method: 'كود خصم 10%: ' + COUPON_CODE,
+            payment_ref: 'استخدم الكود EBOOKAS في صفحة الدفع'
+          });
+        }
+        msg.className = 'text-xs text-[#A68A64] font-bold mt-3';
+        msg.textContent = 'تم الإرسال بنجاح. كود الخصم الخاص بك: ' + COUPON_CODE;
+      } catch (err) {
+        msg.className = 'text-xs text-[#A68A64] mt-3';
+        msg.textContent = 'كود الخصم 10% الخاص بك هو: ' + COUPON_CODE;
+      }
+      btn.disabled = false;
+    });
+
+    // ==================== COUPON ====================
+    function applyCoupon() {
+      const val = document.getElementById('coupon-input').value.trim().toUpperCase();
+      const msg = document.getElementById('coupon-msg');
+      const priceEl = document.getElementById('final-price-display');
+      if (val === COUPON_CODE) {
+        appliedDiscount = true;
+        const discounted = Math.round(BASE_PRICE * 0.9);
+        priceEl.textContent = discounted + ' ج.م';
+        msg.className = 'text-xs text-[#A68A64] font-bold';
+        msg.textContent = 'تم تطبيق خصم 10% بنجاح (' + COUPON_CODE + ').';
+      } else {
+        appliedDiscount = false;
+        priceEl.textContent = BASE_PRICE + ' ج.م';
+        msg.className = 'text-xs text-red-400';
+        msg.textContent = 'كود الخصم غير صحيح.';
       }
     }
-    function scrollToId(id) {
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 50);
-    }
-    function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
-    document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
 
-    function copyNumber(num, label) {
-      navigator.clipboard.writeText(num);
-      alert(`تم نسخ رقم ${label}: ${num}`);
+    // ==================== AUTH (SIGN UP / LOGIN) ====================
+    function setAuthTab(mode) {
+      authMode = mode;
+      document.getElementById('tab-login').className = mode === 'login'
+        ? 'flex-1 pb-3 text-sm font-black border-b-2 border-[#A68A64]'
+        : 'flex-1 pb-3 text-sm text-[#8C8980]';
+      document.getElementById('tab-signup').className = mode === 'signup'
+        ? 'flex-1 pb-3 text-sm font-black border-b-2 border-[#A68A64]'
+        : 'flex-1 pb-3 text-sm text-[#8C8980]';
+      document.getElementById('auth-submit-btn').textContent = mode === 'login' ? 'تسجيل الدخول' : 'إنشاء حساب جديد';
     }
 
-    // ==================== ORDER SUBMISSION (SUPABASE + EMAILJS) ====================
-    document.getElementById('order-form').addEventListener('submit', async function(e) {
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = document.getElementById('order-submit-btn');
-      btn.disabled = true;
-      btn.textContent = 'جاري تسجيل الطلب وإرسال الإيميل...';
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-password').value;
+      const msg = document.getElementById('auth-msg');
+      msg.className = 'text-xs text-[#8C8980]';
+      msg.textContent = 'جاري المعالجة...';
 
+      const res = authMode === 'login'
+        ? await sb.auth.signInWithPassword({ email, password })
+        : await sb.auth.signUp({ email, password });
+
+      if (res.error) {
+        msg.className = 'text-xs text-red-400';
+        msg.textContent = res.error.message;
+        return;
+      }
+      currentUser = res.data.user;
+      updateAuthNav();
+      msg.className = 'text-xs text-[#A68A64] font-bold';
+      msg.textContent = authMode === 'login' ? 'تم تسجيل الدخول بنجاح.' : 'تم إنشاء الحساب بنجاح! يمكنك الآن الدخول إلى الكتاب.';
+      setTimeout(() => switchView('book'), 600);
+    });
+
+    async function handleLogout() {
+      await sb.auth.signOut();
+      currentUser = null;
+      updateAuthNav();
+      switchView('home');
+    }
+
+    function updateAuthNav() {
+      const btn = document.getElementById('nav-auth-btn');
+      btn.textContent = currentUser ? 'خروج' : 'تسجيل الدخول';
+      btn.onclick = currentUser ? handleLogout : () => switchView('auth');
+    }
+
+    // ==================== ORDER SUBMIT ====================
+    document.getElementById('order-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
       const name = document.getElementById('cust-name').value.trim();
       const email = document.getElementById('cust-email').value.trim().toLowerCase();
       const method = document.getElementById('cust-method').value;
       const ref = document.getElementById('cust-ref').value.trim();
+      const finalPrice = appliedDiscount ? Math.round(BASE_PRICE * 0.9) : BASE_PRICE;
 
-      const { error } = await sb.from('orders').upsert(
-        { name, email, method, ref, status: 'pending' },
-        { onConflict: 'email' }
-      );
+      const btn = document.getElementById('order-btn');
+      btn.disabled = true;
+
+      const { error } = await sb.from('orders').upsert({
+        name, email, method, ref,
+        discount_code: appliedDiscount ? COUPON_CODE : null,
+        final_price: finalPrice,
+        user_id: currentUser ? currentUser.id : null,
+        status: 'pending'
+      }, { onConflict: 'email' });
 
       btn.disabled = false;
-      btn.textContent = 'تأكيد إرسال الطلب (بانتظار التفعيل اليدوي)';
-
       if (error) {
-        alert('حصل خطأ أثناء تسجيل الطلب، تأكد من الاتصال بالإنترنت وحاول تاني.');
-        console.error(error);
+        alert('تعذر تسجيل الطلب حالياً. تأكد من الاتصال بالإنترنت.');
         return;
       }
 
-      document.getElementById('order-pending-box').classList.remove('hidden');
-      document.getElementById('pending-email-text').textContent = email;
+      if (window.emailjs) {
+        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_name: name,
+          to_email: email,
+          payment_method: method,
+          payment_ref: ref + (appliedDiscount ? ' | خصم: ' + COUPON_CODE : '')
+        }).catch(() => {});
+      }
 
-      const emailNote = document.getElementById('emailjs-status-note');
-      emailNote.textContent = 'جاري إرسال إيميل التأكيد التلقائي...';
-
-      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-        to_name: name,
-        to_email: email,
-        payment_method: method,
-        payment_ref: ref
-      }).then(() => {
-        emailNote.className = 'text-xs text-emerald-400 font-bold';
-        emailNote.textContent = '✓ تم إرسال إيميل التأكيد التلقائي بنجاح إلى بريدك الإلكتروني.';
-      }).catch((mailErr) => {
-        console.error('EmailJS Error:', mailErr);
-        emailNote.className = 'text-xs text-amber-400';
-        emailNote.textContent = 'تم تسجيل طلبك في الموقع، ويمكنك استخدام زر واتساب أو Gmail بالأعلى لتأكيد التحويل.';
-      });
-
-      const waText = encodeURIComponent(`أهلاً أحمد، طلبت كتاب كود لدخل.\nالاسم: ${name}\nالإيميل: ${email}\nالطريقة: ${method}\nمرجع التحويل: ${ref}\nفي انتظار التفعيل.`);
-      document.getElementById('wa-confirm-link').href = `https://wa.me/2${OWNER_PHONE}?text=${waText}`;
-
-      const mailSubj = encodeURIComponent('تأكيد استلام طلب كتاب كود لدخل — قيد المراجعة');
-      const mailBody = encodeURIComponent(`أهلاً ${name}،\n\nتم استلام طلبك بنجاح وهو الآن في انتظار مراجعة التحويل (${method} - مرجع: ${ref}).\nبمجرد التفعيل ستتمكن من قراءة وتنزيل الـ 30 صفحة من الموقع.\n\nتحياتي،\nAhmed Ashraf Ramadan`);
-      document.getElementById('gmail-confirm-link').href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${mailSubj}&body=${mailBody}`;
-
-      this.reset();
+      document.getElementById('order-feedback').classList.remove('hidden');
+      document.getElementById('order-feedback-text').textContent =
+        'تم تسجيل طلبك بالإيميل (' + email + ') بمبلغ ' + finalPrice + ' ج.م وتم إرسال إيميل التأكيد. سيُفتح الكتاب في صفحة «الكتاب» فور التفعيل.';
+      document.getElementById('wa-confirm').href =
+        'https://wa.me/2' + OWNER_PHONE + '?text=' + encodeURIComponent(
+          'أهلاً أحمد، طلبت كتاب كود لدخل.\nالاسم: ' + name + '\nالإيميل: ' + email + '\nالمبلغ: ' + finalPrice + ' ج.م\nالمرجع: ' + ref
+        );
+      e.target.reset();
     });
 
-    // ==================== REVIEWS (SUPABASE) ====================
-    async function renderReviews() {
-      const { data: list } = await sb.from('reviews').select('*').order('created_at', { ascending: false });
-      const container = document.getElementById('reviews-list');
-      container.innerHTML = '';
-      const items = (list && list.length) ? list : DEFAULT_REVIEWS;
-
-      items.forEach(r => {
+    // ==================== BOOK AREA ====================
+    async function renderBookArea() {
+      const box = document.getElementById('book-area-content');
+      if (!currentUser) {
+        box.innerHTML = '';
         const div = document.createElement('div');
-        div.className = 'glass-card p-5 space-y-2';
-        div.innerHTML = `
-          <div class="flex justify-between items-center">
-            <strong class="text-sm text-white"></strong>
-            <span class="text-xs">${'⭐'.repeat(r.stars || 5)}</span>
-          </div>
-          <p class="text-sm text-[#D6D2C9] leading-relaxed"></p>
-        `;
-        div.querySelector('strong').textContent = r.name;
-        div.querySelector('p').textContent = r.text;
-        container.appendChild(div);
-      });
-    }
-
-    document.getElementById('review-form').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      const name = document.getElementById('rev-name').value.trim();
-      const stars = parseInt(document.getElementById('rev-stars').value, 10);
-      const text = document.getElementById('rev-text').value.trim();
-
-      const { error } = await sb.from('reviews').insert([{ name, stars, text }]);
-      if (error) {
-        alert('تعذر نشر الرأي، حاول مرة أخرى.');
-        console.error(error);
+        div.className = 'border hairline p-10 text-center space-y-4 bg-[#11110F]';
+        div.innerHTML = '<h2 class="text-2xl font-black">سجّل دخولك لفتح الكتاب</h2><p class="text-sm text-[#8C8980]">ادخل بإيميلك وكلمة المرور للوصول إلى كتابك بعد التفعيل.</p>';
+        const b = document.createElement('button');
+        b.className = 'btn-primary px-8 text-sm font-black';
+        b.textContent = 'تسجيل الدخول / إنشاء حساب';
+        b.onclick = () => switchView('auth');
+        div.appendChild(b);
+        box.appendChild(div);
         return;
       }
-      renderReviews();
-      this.reset();
+
+      const { data: order } = await sb.from('orders').select('*').eq('email', currentUser.email.toLowerCase()).maybeSingle();
+      box.innerHTML = '';
+
+      if (!order) {
+        const div = document.createElement('div');
+        div.className = 'border hairline p-10 text-center space-y-4 bg-[#11110F]';
+        div.innerHTML = '<h2 class="text-2xl font-black">لا يوجد طلب مربوط بهذا الحساب</h2><p class="text-sm text-[#8C8980]">اطلب الباقة بنفس البريد الإلكتروني ليظهر الكتاب هنا.</p>';
+        const b = document.createElement('button');
+        b.className = 'btn-primary px-8 text-sm font-black';
+        b.textContent = 'الذهاب لصفحة الشراء';
+        b.onclick = () => { switchView('home'); scrollToId('checkout'); };
+        div.appendChild(b);
+        box.appendChild(div);
+        return;
+      }
+
+      if (order.status !== 'approved') {
+        const div = document.createElement('div');
+        div.className = 'border border-[#A68A64] p-10 text-center space-y-3 bg-[#11110F]';
+        div.innerHTML = '<div class="text-[#A68A64] text-sm font-bold tracking-widest">PENDING APPROVAL</div><h2 class="text-2xl font-black">طلبك في انتظار المراجعة والتفعيل</h2><p class="text-sm text-[#8C8980]">تأكد من إرسال رسالة التحويل على واتساب 01055559420.</p>';
+        box.appendChild(div);
+        return;
+      }
+
+      const header = document.createElement('div');
+      header.className = 'border border-[#A68A64] p-6 mb-8 flex flex-col sm:flex-row justify-between gap-4 items-start sm:items-center bg-[#11110F]';
+      header.innerHTML = '<div><div class="text-xs text-[#A68A64] font-bold">مفعّل بالكامل</div><h2 class="text-2xl font-black mt-1">كود لدخل — 30 صفحة</h2></div><div class="flex gap-3"><a href="codetoincomewiseguard30pahmedashraf.pdf" download class="btn-primary px-6 inline-flex items-center text-xs font-black">تنزيل كتاب الشرح PDF</a><a href="codetoincomebook2executionahmedashraf.pdf" download class="btn-outline px-6 inline-flex items-center text-xs font-bold">دليل التنفيذ PDF</a></div>';
+      box.appendChild(header);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid sm:grid-cols-2 lg:grid-cols-3 border-t border-r hairline';
+      BOOK_30.forEach(pg => {
+        const cell = document.createElement('div');
+        cell.className = 'p-5 border-b border-l hairline space-y-2';
+        const num = document.createElement('div');
+        num.className = 'text-xs text-[#A68A64] font-bold';
+        num.textContent = 'صفحة ' + String(pg.p).padStart(2, '0') + ' / 30';
+        const t = document.createElement('div');
+        t.className = 'font-bold text-sm';
+        t.textContent = pg.title;
+        cell.append(num, t);
+        grid.appendChild(cell);
+      });
+      box.appendChild(grid);
+    }
+
+    // ==================== ADMIN (SUPABASE AUTH) ====================
+    function checkAdminView() {
+      const isAdmin = currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL;
+      document.getElementById('admin-gate').classList.toggle('hidden', isAdmin);
+      document.getElementById('admin-dashboard').classList.toggle('hidden', !isAdmin);
+      if (isAdmin) loadAdminOrders();
+    }
+
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value.trim().toLowerCase();
+      const password = document.getElementById('admin-pass').value;
+      const msg = document.getElementById('admin-msg');
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error || email !== ADMIN_EMAIL) {
+        msg.textContent = 'بيانات الأدمن غير صحيحة أو غير مصرح لها.';
+        return;
+      }
+      currentUser = data.user;
+      updateAuthNav();
+      checkAdminView();
     });
 
-    // ==================== READER ACCESS (SUPABASE) ====================
-    async function checkReaderAccess() {
-      const email = document.getElementById('reader-email-input').value.trim().toLowerCase();
-      const msg = document.getElementById('reader-status-msg');
-      if (!email) return;
-
-      msg.className = 'text-xs text-[#A19D94]';
-      msg.textContent = 'جاري التحقق...';
-
-      const { data: order, error } = await sb
-        .from('orders')
-        .select('*')
-        .eq('email', email)
-        .maybeSingle();
-
-      if (error || !order) {
-        msg.className = 'text-xs text-red-400';
-        msg.textContent = 'لا يوجد طلب مسجل بهذا البريد الإلكتروني. اطلب الكتاب أولاً من الصفحة الرئيسية.';
-        return;
-      }
-      if (order.status !== 'approved') {
-        msg.className = 'text-xs text-amber-400 font-bold';
-        msg.textContent = '⏳ طلبك ما زال في انتظار المراجعة والتفعيل. تأكد من إرسال رسالة التحويل على واتساب 01055559420.';
-        return;
-      }
-
-      document.getElementById('reader-gate').classList.add('hidden');
-      document.getElementById('reader-unlocked').classList.remove('hidden');
-      renderBookPages();
-    }
-
-    function logoutReader() {
-      document.getElementById('reader-unlocked').classList.add('hidden');
-      document.getElementById('reader-gate').classList.remove('hidden');
-      document.getElementById('reader-status-msg').textContent = '';
-    }
-
-    function renderBookPages() {
-      const container = document.getElementById('book-pages-container');
-      container.innerHTML = '';
-      BOOK_30_PAGES.forEach(pg => {
-        const card = document.createElement('div');
-        card.className = 'glass-card p-5';
-        card.innerHTML = `
-          <div class="flex justify-between items-center text-xs text-[#A68A64] font-bold mb-2">
-            <span>صفحة ${pg.p} من 30</span>
-            <span>كود لدخل — أحمد أشرف</span>
-          </div>
-          <h3 class="text-lg font-black mb-2"></h3>
-          <p class="text-sm text-[#D6D2C9] leading-relaxed"></p>
-        `;
-        card.querySelector('h3').textContent = pg.title;
-        card.querySelector('p').textContent = pg.body;
-        container.appendChild(card);
-      });
-    }
-
-    // ==================== ADMIN DASHBOARD (SUPABASE) ====================
-    function loginAdmin() {
-      const pass = document.getElementById('admin-pass-input').value;
-      if (pass === ADMIN_PASS) {
-        document.getElementById('admin-gate').classList.add('hidden');
-        document.getElementById('admin-panel').classList.remove('hidden');
-        document.getElementById('admin-brand-input').value = document.getElementById('site-brand-name').textContent;
-        renderAdminOrders();
-      } else {
-        document.getElementById('admin-err').textContent = 'كلمة المرور غير صحيحة';
-      }
-    }
-
-    function logoutAdmin() {
-      document.getElementById('admin-panel').classList.add('hidden');
-      document.getElementById('admin-gate').classList.remove('hidden');
-      document.getElementById('admin-pass-input').value = '';
-    }
-
-    function updateBrandName() {
-      const val = document.getElementById('admin-brand-input').value.trim();
-      if (!val) return;
-      document.getElementById('site-brand-name').textContent = val;
-      localStorage.setItem('site_brand_name', val);
-      alert('تم تحديث اسم الموقع بنجاح!');
-    }
-
-    async function renderAdminOrders() {
-      const tbody = document.getElementById('admin-orders-tbody');
-      tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-[#A19D94]">جاري تحميل الطلبات...</td></tr>`;
-
-      const { data: orders, error } = await sb.from('orders').select('*').order('created_at', { ascending: false });
-      if (error) {
-        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-red-400">خطأ في تحميل الطلبات</td></tr>`;
-        return;
-      }
-
+    async function loadAdminOrders() {
+      const tbody = document.getElementById('admin-tbody');
       tbody.innerHTML = '';
-      if (!orders || orders.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-[#A19D94]">لا توجد طلبات حتى الآن</td></tr>`;
+      const { data: orders } = await sb.from('orders').select('*').order('created_at', { ascending: false });
+      if (!orders || !orders.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="p-6 text-center text-[#8C8980]">لا توجد طلبات</td></tr>';
         return;
       }
-
       orders.forEach(o => {
-        const isApproved = o.status === 'approved';
-        const nextStatus = isApproved ? 'pending' : 'approved';
+        const approved = o.status === 'approved';
         const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td class="p-3 font-bold"></td>
-          <td class="p-3 text-xs"></td>
-          <td class="p-3 text-xs"></td>
-          <td class="p-3 font-mono text-xs"></td>
-          <td class="p-3">
-            <span class="px-2 py-1 text-xs font-bold ${isApproved ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}">
-              ${isApproved ? 'مفعّل' : 'قيد الانتظار'}
-            </span>
-          </td>
-          <td class="p-3 flex gap-2">
-            <button onclick="toggleOrderStatus(${o.id}, '${nextStatus}')" class="px-3 py-1.5 text-xs font-bold ${isApproved ? 'bg-amber-600 text-white' : 'bg-emerald-600 text-white'}">
-              ${isApproved ? 'إلغاء التفعيل' : 'تفعيل الكتاب'}
-            </button>
-            <button onclick="deleteOrder(${o.id})" class="px-3 py-1.5 text-xs bg-red-600/20 text-red-400 hover:bg-red-600 hover:text-white">حذف</button>
-          </td>
-        `;
-        const tds = tr.querySelectorAll('td');
-        tds[0].textContent = o.name;
-        tds[1].textContent = o.email;
-        tds[2].textContent = o.method;
-        tds[3].textContent = o.ref;
+        [o.name, o.email, o.method, o.ref, (o.discount_code ? o.discount_code + ' / ' : '') + (o.final_price || 249) + ' ج.م', approved ? 'مفعّل' : 'قيد الانتظار']
+          .forEach(val => {
+            const td = document.createElement('td');
+            td.className = 'p-4 text-xs';
+            td.textContent = val;
+            tr.appendChild(td);
+          });
+        const actTd = document.createElement('td');
+        actTd.className = 'p-4 flex gap-2';
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'btn-outline px-3 text-xs font-bold';
+        toggleBtn.textContent = approved ? 'إيقاف' : 'تفعيل الكتاب';
+        toggleBtn.onclick = async () => {
+          await sb.from('orders').update({ status: approved ? 'pending' : 'approved' }).eq('id', o.id);
+          loadAdminOrders();
+        };
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn-outline px-3 text-xs text-red-400';
+        delBtn.textContent = 'حذف';
+        delBtn.onclick = async () => {
+          if (!confirm('حذف الطلب نهائياً؟')) return;
+          await sb.from('orders').delete().eq('id', o.id);
+          loadAdminOrders();
+        };
+        actTd.append(toggleBtn, delBtn);
+        tr.appendChild(actTd);
         tbody.appendChild(tr);
       });
     }
 
-    async function toggleOrderStatus(id, newStatus) {
-      await sb.from('orders').update({ status: newStatus }).eq('id', id);
-      renderAdminOrders();
+    // ==================== REVIEWS ====================
+    async function loadReviews() {
+      const box = document.getElementById('reviews-list');
+      box.innerHTML = '';
+      const { data } = await sb.from('reviews').select('*').order('created_at', { ascending: false });
+      const list = (data && data.length) ? data : [
+        { name: 'عمر طارق', stars: 5, text: 'محتوى عملي مباشر بدون حشو، وقسم الـ 16 ثغرة ممتاز.' },
+        { name: 'سارة محمود', stars: 5, text: 'خطة الـ 30 يوم والسكربتات خلتني أبدأ شغل فريلانس بثقة.' }
+      ];
+      list.forEach(r => {
+        const card = document.createElement('div');
+        card.className = 'border hairline p-6 space-y-3 bg-[#11110F]';
+        const head = document.createElement('div');
+        head.className = 'flex justify-between text-xs text-[#A68A64] font-bold';
+        const n = document.createElement('span'); n.textContent = r.name;
+        const s = document.createElement('span'); s.textContent = r.stars + ' / 5';
+        head.append(n, s);
+        const p = document.createElement('p');
+        p.className = 'text-sm text-[#F4F1EA] leading-relaxed';
+        p.textContent = r.text;
+        card.append(head, p);
+        box.appendChild(card);
+      });
     }
 
-    async function deleteOrder(id) {
-      if (!confirm('متأكد من حذف هذا الطلب؟')) return;
-      await sb.from('orders').delete().eq('id', id);
-      renderAdminOrders();
-    }
+    document.getElementById('review-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('rev-name').value.trim();
+      const stars = parseInt(document.getElementById('rev-stars').value, 10);
+      const text = document.getElementById('rev-text').value.trim();
+      await sb.from('reviews').insert([{ name, stars, text }]);
+      e.target.reset();
+      loadReviews();
+    });
 
-    // ==================== INIT ====================
-    const savedBrand = localStorage.getItem('site_brand_name');
-    if (savedBrand) document.getElementById('site-brand-name').textContent = savedBrand;
-    renderReviews();
+    // ==================== BOOT (MOTION + SUPABASE + EMAILJS) ====================
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+      if (window.supabase) {
+        sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        const { data } = await sb.auth.getUser();
+        currentUser = data?.user || null;
+        updateAuthNav();
+        loadReviews();
+      }
+
+      if (!sessionStorage.getItem('welcome_seen')) {
+        setTimeout(() => document.getElementById('welcome-modal').classList.remove('hidden'), 900);
+      }
+
+      // Lenis + GSAP ScrollTrigger
+      if (window.Lenis && window.gsap && window.ScrollTrigger) {
+        const lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+        gsap.registerPlugin(ScrollTrigger);
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((t) => lenis.raf(t * 1000));
+        gsap.ticker.lagSmoothing(0);
+
+        gsap.to('.reveal-img', { clipPath: 'inset(0 0 0% 0)', duration: 1.1, stagger: 0.15, ease: 'power3.out' });
+        gsap.to('.hero-parallax', {
+          yPercent: -12,
+          scrollTrigger: { trigger: '#view-home', start: 'top top', end: '600px top', scrub: true }
+        });
+        gsap.to('#marquee-1', { xPercent: -25, ease: 'none', scrollTrigger: { trigger: '#marquee-1', scrub: 1 } });
+        gsap.to('#marquee-2', { xPercent: 25, ease: 'none', scrollTrigger: { trigger: '#marquee-2', scrub: 1 } });
+      }
+
+      // Floating preview for numbered list (01-04)
+      const hp = document.getElementById('hover-preview');
+      document.querySelectorAll('.index-row').forEach(row => {
+        row.addEventListener('mouseenter', () => {
+          document.getElementById('hp-num').textContent = row.dataset.num;
+          document.getElementById('hp-title').textContent = row.dataset.title;
+          document.getElementById('hp-sub').textContent = row.dataset.sub;
+          hp.style.opacity = '1';
+          hp.style.transform = 'translate(-50%, -50%) scale(1)';
+        });
+        row.addEventListener('mousemove', (e) => {
+          hp.style.left = e.clientX + 'px';
+          hp.style.top = e.clientY + 'px';
+        });
+        row.addEventListener('mouseleave', () => {
+          hp.style.opacity = '0';
+          hp.style.transform = 'translate(-50%, -50%) scale(0.92)';
+        });
+      });
+    });
   </script>
 </body>
 </html>
