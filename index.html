@@ -657,7 +657,7 @@
       }
     }
 
-    // ==================== ORDER SUBMIT (FIXED: INSERT + USER ISOLATION) ====================
+    // ==================== ORDER SUBMIT ====================
     document.getElementById('order-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('cust-name').value.trim();
@@ -716,7 +716,7 @@
       if (currentUser?.email) document.getElementById('cust-email').value = currentUser.email;
     });
 
-    // ==================== BOOK AREA (PRIVATE PER USER) ====================
+    // ==================== BOOK AREA (PRIVATE PER USER — MATCH USER_ID OR EMAIL) ====================
     async function renderBookArea() {
       const box = document.getElementById('book-area-content');
       box.innerHTML = '';
@@ -736,7 +736,7 @@
       const { data: order } = await sb
         .from('orders')
         .select('*')
-        .eq('user_id', currentUser.id)
+        .or(`user_id.eq.${currentUser.id},email.eq.${currentUser.email.toLowerCase()}`)
         .maybeSingle();
 
       if (!order) {
